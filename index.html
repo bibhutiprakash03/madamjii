@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You 🌼</title>
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#c9d6ff,#e2e2ff);
+    font-family:'Comic Sans MS','Segoe UI',sans-serif;
+    overflow:hidden;
+}
+.card{
+    background:white;
+    padding:50px 60px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 20px 40px rgba(0,0,0,0.15);
+    animation:pop 1.5s ease;
+}
+h1{font-size:36px; animation:bounce 2s infinite;}
+p{font-size:20px;color:#666;margin:15px 0 25px;}
+button{
+    padding:14px 34px;
+    font-size:18px;
+    border:none;
+    border-radius:40px;
+    background:#ff9a9e;
+    color:white;
+    cursor:pointer;
+}
+button:hover{transform:scale(1.1);}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h1>I have something for you 🌼</h1>
+    <p>A little surprise for you madam jii😘</p>
+    <button onclick="location.href='page2.html'">Open 👀</button>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy New Year Madam Jii ❤️</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:radial-gradient(circle at top,#ff758c,#ff7eb3,#fad0c4);
+    font-family:'Segoe UI',sans-serif;
+}
+
+/* Card */
+.card{
+    position:relative;
+    z-index:2;
+    background:rgba(255,255,255,0.95);
+    padding:30px;
+    border-radius:25px;
+    width:90%;
+    max-width:460px;
+    text-align:center;
+    box-shadow:0 25px 45px rgba(0,0,0,0.3);
+    animation:pop 1.2s ease;
+}
+
+@keyframes pop{
+    from{transform:scale(0.4);opacity:0;}
+    to{transform:scale(1);opacity:1;}
+}
+
+.card h1{
+    color:#ff2f6d;
+    margin-bottom:8px;
+}
+
+.newyear{
+    font-size:18px;
+    font-weight:600;
+    color:#ff2f6d;
+    margin-bottom:12px;
+}
+
+/* Typing Text */
+.typing{
+    font-size:16px;
+    color:#444;
+    line-height:1.7;
+    min-height:200px;
+    white-space:pre-line;
+}
+
+/* Buttons */
+.buttons{
+    margin-top:20px;
+    display:flex;
+    justify-content:space-around;
+}
+
+.btn{
+    padding:10px 22px;
+    border:none;
+    border-radius:25px;
+    font-size:15px;
+    cursor:pointer;
+    background:#ff2f6d;
+    color:white;
+    box-shadow:0 5px 15px rgba(0,0,0,0.25);
+    transition:0.3s;
+}
+
+.btn:hover{
+    transform:scale(1.08);
+    background:#ff0f57;
+}
+
+/* Hearts */
+.heart{
+    position:absolute;
+    bottom:-20px;
+    font-size:22px;
+    animation:floatUp 6s linear infinite;
+    opacity:0.85;
+}
+
+@keyframes floatUp{
+    0%{transform:translateY(0) scale(0.8);opacity:1;}
+    100%{transform:translateY(-110vh) scale(1.6);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Madam Jii ❤️</h1>
+    <div class="newyear">🎆 Happy New Year 2025 🎆</div>
+
+    <div id="text" class="typing"></div>
+
+    <div class="buttons">
+        <button class="btn" onclick="sayYes()">YES 💖</button>
+        <button class="btn" onclick="sayShy()">I’m Shy 🙈</button>
+    </div>
+</div>
+
+<script>
+/* Typing Text */
+const message =
+`Madam Jii…
+Is naye saal ki shuruaat,
+agar aapke naam se ho jaaye 💫
+toh shayad har din aur khoobsurat ho jaaye ❤️
+
+Aap sirf ek saal ka hissa nahi,
+meri har subah ka khayal ho ☀️
+har raat ki dua ho 🌙
+
+Main thoda sa emotional hoon,
+thoda sa crazy bhi 😌
+par jab baat aapki hoti hai,
+toh dil poori sachchai se bolta hai 💓
+
+Is naye saal par ek chhoti si khwahish hai…
+Agar main aapke saath chalna chaahun,
+hasna chaahun, sambhalna chaahun,
+kya aap mera haath thaamogi? 💍💖
+
+Happy New Year, Madam Jii…
+Agar yeh saal aapke saath ho,
+toh har saal perfect ho 🎆❤️`;
+
+let i=0;
+const speed=40;
+function typeText(){
+    if(i<message.length){
+        document.getElementById("text").innerHTML+=message.charAt(i);
+        i++;
+        setTimeout(typeText,speed);
+    }
+}
+typeText();
+
+/* Buttons */
+function sayYes(){
+    alert("🎉💖 Happy New Year! Dil ne kaha – sabse khoobsurat YES! 💖🎉");
+}
+
+function sayShy(){
+    alert("🙈 Happy New Year Madam Jii! Sharmaana bhi bohot cute hota hai 💕");
+}
+
+/* Floating Hearts */
+const hearts=["❤️","💖","💕","💗","💓","💞","🎆"];
+for(let i=0;i<60;i++){
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML=hearts[Math.floor(Math.random()*hearts.length)];
+    h.style.left=Math.random()*100+"vw";
+    h.style.animationDelay=Math.random()*5+"s";
+    document.body.appendChild(h);
+}
+</script>
+
+</body>
+</html>
